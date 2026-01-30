@@ -1,0 +1,807 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-heading: "Sen" sans-serif;
+  --primary-color: #ffb900;
+}
+
+html {
+  /* 62.5% --> 1rem = 10px */
+  font-size: 62.5%;
+}
+
+body {
+  /* cỡ chữ */
+  font-size: 1.6rem;
+  /* kiểu chữ */
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===========commit(code các thuộc tính chung)=========== */
+a {
+  text-decoration: none; /*bỏ gạch chân*/
+}
+
+/* cỡ chữ của thẻ h2 */
+.heading-lv2 {
+  color: #171100;
+  font-family: var(--font-heading);
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1.27;
+  letter-spacing: -0.76px;
+}
+
+/* độ rộng chứa các item */
+.main-content {
+  width: 1170px; /*độ rộng của web*/
+  max-width: calc(
+    100% - 48px
+  ); /*dùng m-w:calc() để fix dãn trang bị mất phần tử*/
+  margin-left: auto; /*căn tự động các phần tử sang phải*/
+  margin-right: auto; /*căn tự động các phần tử sang trái */
+}
+
+.btn {
+  display: inline-block; /*xét in-bl để có thể sử dụng chiều cao và độ rộng*/
+  color: #fff;
+  min-width: 118px; /*độ rộng tối thiểu*/
+  padding: 0px 16px; /*khoảng đệm trên dưới 0. trái phải 16*/
+  line-height: 50px; /*chiều cao của phần tử*/
+  font-size: 1.6rem; /*cỡ chữ*/
+  text-align: center; /*căn chữ ra giữa khối*/
+  border-radius: 999px; /*bo góc của khối*/
+  background: #171100;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+/* tiêu đề chỉ hiển thị trên 1 dòng,nếu vượt quá thì sử dụng giấu 3 chấm */
+.line-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: var(--line-clamp, 1);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* tiêu đề hiển thị 2 dòng, nếu quá hiện dấu 3 chấm */
+.line-clamp.line-2 {
+  --line-clamp: 2;
+}
+
+/* ngắt dòng ngay cả khi các từ được viết liền */
+.work-break {
+  word-break: break-all;
+}
+/* ==========================header========= ====================*/
+.header .body {
+  /*tác động vào thẻ body là con của thẻ header*/
+  /* các phần tử lên cùng 1 dòng */
+  display: flex;
+  align-items: center;
+  padding: 36px 0 8px; /*khoảng đệm trên 36px, trái phải 0, dưới 8px*/
+}
+
+.nav {
+  margin-left: auto; /*đẩy các phần tử trong nav sang phải*/
+}
+
+.nav ul {
+  /*tác động vào thẻ ul là con của nav*/
+  /* các phần tử lên cùng 1 dòng */
+  display: flex;
+}
+
+.nav a {
+  /*tác động vào thẻ a là con của thẻ nav*/
+  position: relative; /*xác định phần tử cha*/
+  color: #5f5b53; /*màu chữ*/
+  font-size: 1.6rem; /*cỡ chữ*/
+  padding: 8px 21px; /*khoảng đệm xung quanh phần tử 8:trên dưới, 21:trái phải*/
+}
+
+.nav li.active a, /*để hiệu ứng luôn tồn tại tại thẻ li có class là active*/
+.nav a:hover {
+  /*hiệu ứng khi di chuột vào phần tử*/
+  color: #171100;
+  /* font-weight: 600; */ /*không sử dụng f-w mà dùng t-shadow*/
+  text-shadow: 1px 0 0 currentColor; /*đổ bóng: 1px trục đứng 0, độ nhòe 0, màu như trên*/
+}
+
+.nav li.active a::after {
+  /*tác động vào thẻ li có class là active trước thẻ a thêm vào dấu gạch dưới*/
+  position: absolute; /*phần tử này sẽ phụ thuộc vào phần tử cha chứa relation gần nhất*/
+  left: 21px; /*cách bên trái phần tử cha 21px*/
+  bottom: 6px; /*cách bên dưới phần tử cha 6px*/
+  display: block; /*vì thẻ after là inline lên cần set block để dùng w,h*/
+  content: "";
+  width: 12px; /*rộng 12*/
+  height: 2px; /*cao 2*/
+  border-radius: 1px; /*bo các cạnh 1px*/
+  background: #171100;
+}
+
+.header .btn-sing-up {
+  /* độ rộng tối thiểu của nút bấm */
+  min-width: 144px;
+}
+
+.header {
+  /* màu nền của phần header */
+  background: #fffcf4;
+}
+
+.header.fixed {
+  /* phần header gắn vào đầu của trang web */
+  position: sticky;
+  /* cách top 8px thì dừng lại (36 -8 =28px) */
+  top: -28px;
+  /* thanh header nổi lên trên */
+  z-index: 1;
+}
+
+.header .action {
+  /* nút bấm cách phần tử bên trái 49px */
+  margin-left: 49px;
+}
+/* ============================hero========== =================*/
+.hero {
+  /* trên 56 trái phải 0 dưới 65 */
+  padding: 56px 0 65px;
+  background-color: #fffcf4;
+}
+
+.hero .body {
+  /*tác động vào body là con của hero*/
+  display: flex; /*đưa các phần tử lên bằng hàng*/
+}
+
+/* =====================hero left============ ===============*/
+.hero .media-block {
+  /* đặt thẻ media-block là thẻ cha, để thẻ con phụ thuộc vào */
+  position: relative;
+  /* độ rộng của box media-block */
+  width: 48%;
+}
+
+.hero .media-block .img {
+  /*tác động vào thẻ img là con của media-block trong hero*/
+  /* rộng 470 */
+  width: 470px;
+  /* cao 685 */
+  height: 685px;
+  /* ảnh không bị méo */
+  object-fit: cover;
+  /* bo các góc */
+  border-radius: 20px;
+}
+
+.hero .hero-summary {
+  /* phần tử này phụ thuộc vào thẻ cha gần nó chứa relation */
+  position: absolute;
+  /* vùng đệm xung quanh 24 */
+  padding: 24px;
+  /* rộng 270 */
+  width: 270px;
+  /* dưới 48 */
+  bottom: 48px;
+  /* trái 0 */
+  right: 0;
+  /* bo góc 12 */
+  border-radius: 12px;
+  background: #fff;
+  /* đổ bóng */
+  box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.05);
+}
+
+.hero-summary .item {
+  /* các phần tử lên cùng 1 dòng */
+  display: flex;
+  /* căn giữa item theo cross axis*/
+  align-items: center;
+}
+
+.hero-summary .item + .item {
+  /*tác động vào item nằm sau tiem khác*/
+  margin-top: 22px;
+}
+
+.hero-summary .icon {
+  /* rộng 48 */
+  width: 48px;
+  /* cao 48 */
+  height: 48px;
+  /* bo góc thành hình tròn */
+  border-radius: 50%;
+  /* đưa các phần tử lên cùng 1 dòng */
+  display: flex;
+  /* căn giữa theo trục chính*/
+  justify-content: center;
+  /* căn giữa theo cross axis */
+  align-items: center;
+  background-color: #fff9e8;
+}
+
+.hero-summary .icon2 {
+  background-color: #fcefff;
+}
+
+.hero-summary .icon3 {
+  background-color: #ebeaff;
+}
+
+.hero-summary .info {
+  /* khoảng cách bên trái của phần tử */
+  margin-left: 16px;
+}
+
+.hero-summary .label {
+  color: #5f5b53;
+  /* cỡ chữ */
+  font-size: 1.4rem;
+  /* khoảng cách dòng */
+  line-height: 1.86;
+}
+
+.hero-summary .title {
+  color: #171100;
+  /* cỡ chữ */
+  font-size: 1.8rem;
+  /* độ đậm của chữ */
+  font-weight: 600;
+  /* khoảng cách dòng */
+  line-height: 1.67;
+}
+/* =========hero right=========== */
+.hero .content-block {
+  /* khoảng đệm bên trái */
+  padding-left: 130px;
+  /* khoảng đệm bên phải */
+  padding-top: 64px;
+  /* độ rộng */
+  width: 52%;
+}
+
+.hero .heding {
+  color: #171100;
+  /* kiểu chữ theo biến */
+  font-family: var(--font-heading);
+  /* cỡ chữ */
+  font-size: 5.8rem;
+  /* độ đậm của chữ */
+  font-weight: 700;
+  /* khoảng cách dòng */
+  line-height: 1.17;
+  /* khoảng cách của chữ cái */
+  letter-spacing: -1.16px;
+}
+
+.hero .desc {
+  /* khoảng cách phần tử bên trên 22 */
+  margin-top: 22px;
+  color: #5f5b53;
+  /* cỡ chữ */
+  font-size: 1.8rem;
+  /* khoảng cách dòng */
+  line-height: 1.67;
+}
+
+.hero .cta-group {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.hero .btn-sc {
+  min-width: 180px;
+  background-color: var(--primary-color);
+  line-height: 64px;
+}
+
+.hero .watch-video {
+  border: none;
+  /* màu nền trong suốt */
+  background-color: transparent;
+  display: flex;
+  margin-left: 28px;
+  align-items: center;
+  /* hiện thị bàn tay khi di chuột vào */
+  cursor: pointer;
+}
+
+.hero .watch-video .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.07);
+}
+
+.hero .watch-video span {
+  color: #171100;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.67;
+  margin-left: 14px;
+}
+
+.hero .desc-recent {
+  margin-top: 48px;
+}
+
+.hero .stast {
+  margin-top: 8px;
+}
+
+.hero .stast strong {
+  margin-right: 15px;
+  color: #171100;
+  font-family: var(--font-heading);
+  font-size: 4.4rem;
+  font-weight: 700;
+  line-height: 1.23;
+}
+
+.hero .stast strong:nth-child(2) {
+  /*tác động vào thẻ strong thứ 2*/
+  margin-left: 28px;
+}
+/* ========polular========= */
+.popular {
+  padding: 65px 0;
+  margin-top: 135px;
+}
+
+.popular-top {
+  display: flex;
+  justify-content: space-between; /*các item phân bổ đều trong dòng.đầu và cuối*/
+  align-items: center; /*căn btn ra giữa khối theo trục cross axis*/
+}
+
+.popular-top .desc {
+  width: 458px;
+  margin-top: 16px;
+  color: #5f5b53;
+  font-size: 1.8rem;
+  line-height: 1.67;
+}
+
+.popular-top .controls {
+  display: flex;
+  gap: 18px; /*khoảng cách giữa 2 phần tử*/
+}
+
+.popular-top .control-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent; /*màu nền trong suốt*/
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.popular-top .control-btn:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+  cursor: pointer;
+}
+
+.popular .course-item {
+  flex: 1; /*các trọng số như shirnk,basis đều là 1.làm các phần tử có khoảng chứa bằng nhau*/
+  border-radius: 12px;
+  border: 1px solid #e2dfda;
+  background: #fff;
+}
+
+.popular .course-item:hover {
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: #fff;
+  box-shadow: 0px 18px 36px 0px rgba(0, 0, 0, 0.05);
+}
+
+.popular .course-list {
+  margin-top: 55px;
+  display: flex;
+  gap: 30px;
+}
+
+.popular .course-item .thumb {
+  width: 100%;
+  object-fit: cover;
+  height: 278px;
+  border-radius: 12px 12px 0px 0px;
+}
+
+.popular .course-item .info {
+  padding: 16px 22px 22px;
+}
+
+.popular .course-item .foot,
+.popular .course-item .rating,
+.popular .course-item .head {
+  display: flex;
+  align-items: center; /*căn giữa theo trục cross*/
+  justify-content: space-between;
+}
+
+.popular .course-item .title {
+  color: #171100;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.67;
+}
+
+.popular .rating .value {
+  margin-left: 6px;
+  color: #fea31b;
+  font-size: 1.6rem;
+  line-height: 1.75;
+}
+
+.popular .course-item .desc {
+  margin-top: 8px;
+  color: #5f5b53;
+  font-size: 1.4rem;
+  line-height: 1.86;
+}
+
+.popular .course-item .foot {
+  margin-top: 12px;
+}
+
+.popular .course-item .price {
+  color: #171100;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.67;
+}
+
+.popular .course-item .btn-book {
+  border: none;
+}
+
+.popular .course-item .btn-book:hover {
+  background-color: var(--primary-color);
+}
+/* =======================feedback==================== */
+.feedback {
+  margin-top: 135px;
+  padding: 96px 0;
+  background-color: #2e2100;
+}
+
+.feedback-list {
+  display: flex;
+  overflow: hidden; /*ẩn phần thừa ra khỏi vùng chứa*/
+}
+
+.feedback-item {
+  display: flex;
+  flex-shrink: 0; /*các phần con không co lại khi không đủ khoảng chứa*/
+  width: 100%; /*chiếm hết độ rộng của vùng chứa*/
+}
+
+.feedback-item .avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover; /*ảnh không bị móp méo*/
+}
+
+.feedback-item .info .member-name {
+  margin-top: 18px;
+  color: #f7f7f7;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.feedback-item .info .desc {
+  margin-top: 4px;
+  color: #bfbcb2;
+  font-size: 1.4rem;
+  line-height: 1.86;
+}
+
+.feedback-item .info .dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 28px;
+}
+
+.feedback-item .info .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #634700;
+  cursor: pointer;
+}
+
+.feedback-item .info .dot.active {
+  background-color: var(--primary-color);
+  cursor: default;
+}
+
+/* cách tính: vì khối content này rộng 770px lên lấy 770/1170 trên phần set thuộc tính chung */
+.feedback-item .content {
+  width: 66%;
+  margin-left: auto; /*chiếm toàn bộ không gian còn lại và đẩy sang bên phải*/
+}
+
+.feedback-item blockquote {
+  color: #fff;
+  font-size: 2.6rem;
+  font-size: italic;
+  line-height: 1.54;
+}
+/* ===============features1================= */
+.features {
+  margin-top: 135px;
+  padding: 65px 0;
+}
+
+.features .body {
+  display: flex;
+  justify-content: space-between; /*căn đều các phần tử ra sát lề*/
+}
+
+.features .images {
+  display: flex;
+  gap: 30px;
+}
+
+.features img {
+  width: 270px;
+  height: 404px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.features .lower {
+  margin-top: 34px;
+}
+
+.features .content {
+  /*lấy 470/1170 470:lấy trong dự án*/
+  width: 45%;
+  display: flex;
+  flex-direction: column; /*xoay trục main theo chiều dọc*/
+  justify-content: center; /*căn giữa treo chiều dọc*/
+}
+
+.features .content .desc {
+  margin-top: 16px;
+  color: #5f5b53;
+  font-size: 1.6rem;
+  line-height: 1.75;
+}
+
+.features .content .btn-fte {
+  margin-top: 32px;
+  width: 137px;
+  height: 50px;
+  background-color: var(--primary-color);
+}
+/* ===============features2================= */
+.features-2nd {
+  margin-top: 70px;
+}
+
+.features-2nd .body {
+  /* đổi ngược chiều của main */
+  flex-direction: row-reverse;
+}
+
+.features-2nd .content {
+  width: 55%;
+}
+
+.features-2nd .images img {
+  width: 470px;
+  height: 440px;
+}
+/* ===============blogs================= */
+.blogs {
+  margin-top: 135px;
+  padding: 96px 0;
+  background: #fffcf4;
+}
+
+.blogs-top {
+  text-align: center;
+}
+
+.blogs .blogs-top .desc {
+  margin: 16px auto 0;
+  color: #696262;
+  width: 448px;
+  font-size: 1.6rem;
+  line-height: 1.75;
+}
+
+.blogs .blogs-list {
+  display: flex;
+  gap: 30px;
+  margin-top: 55px;
+  overflow: hidden;
+}
+
+.blogs .item {
+  flex-shrink: 0;
+  width: calc(33.33% - 20px); /*tự căn chỉnh độ rộng item*/
+  border-radius: 16px;
+  background: #fff;
+}
+
+.blogs .item:hover {
+  box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.05);
+}
+
+.blogs .item .thumb {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 16px 16px 0px 0px;
+}
+
+.blogs .item .info {
+  padding: 20px 20px 28px;
+}
+
+.blogs .item .date {
+  position: relative;
+  display: inline-flex; /*chỉ chứa đủ nội dung bên trong*/
+  align-items: center;
+  color: #5f5b53;
+  font-size: 1.4rem;
+  line-height: 1.86;
+  padding-bottom: 12px;
+}
+
+.blogs .item .date::before {
+  /*sử dụng thẻ giả before(giống như có 1 thẻ con của .date) ở trước phần tử*/
+  content: "";
+  margin-right: 4px;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+}
+
+.blogs .item .date::after {
+  /*sử dụng thẻ giả after(giống như có 1 thẻ con của .date) ở sau phần tử*/
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  content: "";
+  display: inline-block;
+  right: -27px;
+  height: 1px;
+  border-radius: 0.5px;
+  background: #e2dfda;
+}
+
+.blogs .item .title {
+  color: #171100;
+  margin-top: 12px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.blogs .item .btn {
+  margin-top: 12px;
+  font-size: 1.4rem;
+}
+
+.blogs .item .btn:hover {
+  background: var(--primary-color);
+}
+
+.blogs .dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 38px;
+}
+
+.blogs .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #5f5b53;
+  cursor: pointer;
+}
+
+.blogs .dot:hover {
+  background-color: var(--primary-color);
+}
+/* ================footer============= */
+.footer {
+  background-color: #2e2100;
+  padding: 96px 135px 0;
+}
+
+.footer .row {
+  display: flex;
+  padding-bottom: 38px;
+  border-bottom: 1px solid #59554b;
+}
+
+.footer .row .cloumn {
+  width: 21.6%;
+}
+
+.footer .row .cloumn:first-child {
+  width: 35%;
+}
+
+.footer .desc {
+  margin-top: 18px;
+  max-width: 267px;
+  color: #bfbcb2;
+  font-size: 1.4rem;
+  line-height: 1.86;
+}
+
+.footer .socials {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.footer .title {
+  padding-bottom: 14px;
+  padding-right: 48px;
+  display: inline-block;
+  border-bottom: 1px solid #59554b;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.footer .list {
+  margin-top: 28px;
+}
+
+.footer .list a {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #bfbcb2;
+  font-size: 1.4rem;
+  line-height: 1.86;
+}
+
+.footer .list li:last-child a {
+  margin-bottom: 0;
+}
+
+.footer .list strong {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.86;
+}
+
+.footer .copyright {
+  padding: 28px 0;
+  color: #807d74;
+  text-align: center;
+  font-size: 1.4rem;
+  line-height: 1.86;
+}
